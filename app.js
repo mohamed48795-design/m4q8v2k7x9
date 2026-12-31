@@ -67,7 +67,7 @@
     var i;
     for (i = 0; i < n; i++) {
       var ang = base + (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.24;
-      var sp = spread * (0.5 + Math.random() * 0.7);
+      var sp = spread * (0.34 + Math.pow(Math.random(), 1.7) * 1.15);
       parts.push({
         x: x, y: y,
         vx: Math.cos(ang) * sp,
@@ -78,6 +78,17 @@
         w: 0.9 + Math.random() * 1.2,
         seed: Math.random() * 6.28,
         glow: false
+      });
+    }
+    /* a slow inner cluster so the burst has a core, not an empty ring */
+    for (i = 0; i < 9; i++) {
+      var a3 = Math.random() * Math.PI * 2;
+      var s3 = spread * (0.05 + Math.random() * 0.16);
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a3) * s3, vy: Math.sin(a3) * s3,
+        life: 0, max: 600 + Math.random() * 500,
+        c: '#fff1d6', w: 1 + Math.random() * 0.6, seed: Math.random() * 6.28, glow: true
       });
     }
     /* a few bright cores that carry a halo */
@@ -92,7 +103,7 @@
         c: '#fff4de', w: 1.5 + Math.random(), seed: Math.random() * 6.28, glow: true
       });
     }
-    flashes.push({ x: x, y: y, life: 0, max: 420 });
+    flashes.push({ x: x, y: y, life: 0, max: 330 });
   }
 
   /* keep bursts above and below the message so the words stay clean */
@@ -176,10 +187,10 @@
     for (i = 0; i < flashes.length; i++) {
       var f = flashes[i];
       var k = 1 - f.life / f.max;
-      var r = 26 + 150 * (1 - k);
+      var r = 22 + 104 * (1 - k);
       var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
-      g.addColorStop(0, 'rgba(255,242,218,' + (0.5 * k) + ')');
-      g.addColorStop(0.45, 'rgba(246,205,150,' + (0.16 * k) + ')');
+      g.addColorStop(0, 'rgba(255,242,218,' + (0.26 * k) + ')');
+      g.addColorStop(0.45, 'rgba(246,205,150,' + (0.09 * k) + ')');
       g.addColorStop(1, 'rgba(246,205,150,0)');
       ctx.globalAlpha = 1;
       ctx.fillStyle = g;
@@ -191,19 +202,26 @@
     for (i = 0; i < parts.length; i++) {
       var p = parts[i];
       var k2 = 1 - p.life / p.max;
-      var al = Math.max(0, Math.pow(k2, 1.3)) * (0.82 + 0.18 * Math.sin(p.life * 0.021 + p.seed));
-      var tx = p.x - p.vx * 0.075;
-      var ty = p.y - p.vy * 0.075;
+      var al = Math.max(0, Math.pow(k2, 1.25)) * (0.8 + 0.2 * Math.sin(p.life * 0.021 + p.seed));
+      var tx = p.x - p.vx * 0.15;
+      var ty = p.y - p.vy * 0.15;
       if (p.glow) {
-        ctx.globalAlpha = al * 0.2;
+        ctx.globalAlpha = al * 0.16;
         ctx.strokeStyle = p.c;
-        ctx.lineWidth = p.w * 4.5;
+        ctx.lineWidth = p.w * 5;
         ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
       }
-      ctx.globalAlpha = al;
+      /* soft tail, then a bright head: reads as a spark, not a dash */
+      ctx.globalAlpha = al * 0.42;
       ctx.strokeStyle = p.c;
-      ctx.lineWidth = p.w;
+      ctx.lineWidth = p.w * 0.9;
       ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
+
+      ctx.globalAlpha = al;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.w * 0.8, 0, 6.2832);
+      ctx.fill();
     }
 
     for (i = 0; i < shooters.length; i++) {
