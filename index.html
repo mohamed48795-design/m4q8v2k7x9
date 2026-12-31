@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07050f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>كل سنة وانتي معايا</title>
+<link rel="preload" href="Amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<main>
+
+  <section class="scene scene--count" id="scene-count">
+    <p class="eyebrow">رأس السنة ٢٠٢٧</p>
+    <div class="count" id="count">
+      <div class="unit" id="u-d" hidden><span class="unit__num" id="n-d">٠٠</span><span class="unit__label">يوم</span></div>
+      <div class="unit"><span class="unit__num" id="n-h">٠٠</span><span class="unit__label">ساعة</span></div>
+      <div class="unit"><span class="unit__num" id="n-m">٠٠</span><span class="unit__label">دقيقة</span></div>
+      <div class="unit"><span class="unit__num" id="n-s">٠٠</span><span class="unit__label">ثانية</span></div>
+    </div>
+    <p class="hint">لسه فاضل شوية… استنيني لحد نص الليل</p>
+    <button class="peek" id="peek" type="button">شوفها بدري</button>
+  </section>
+
+  <section class="scene scene--wish" id="scene-wish" aria-hidden="true">
+    <p class="eyebrow">قبل الرسالة</p>
+    <h2 class="wish-title">اطفي الشمعة</h2>
+    <div class="candle-wrap" id="candleWrap">
+      <span class="glow" aria-hidden="true"></span>
+      <button class="candle-btn" id="candleBtn" type="button" aria-label="اطفي الشمعة">
+        <span class="flame" aria-hidden="true"></span>
+        <span class="wick" aria-hidden="true"></span>
+        <span class="wax" aria-hidden="true"></span>
+      </button>
+      <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <p class="wish-sub" id="wishSub">دوسي على الشمعة، أو انفخي في المايك</p>
+    <button class="mic" id="micBtn" type="button">انفخي في المايك</button>
+  </section>
+
+  <section class="scene scene--msg" id="scene-msg" aria-hidden="true">
+    <p class="msg" id="msg"></p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="name">آلاء</p>
+    <p class="date">١ يناير ٢٠٢٧</p>
+    <button class="again" id="again" type="button">تاني</button>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
