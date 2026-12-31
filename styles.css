@@ -106,6 +106,12 @@ main{
   width:100%;
   max-width:430px;
 }
+.inner > .mic,
+.inner > .peek,
+.inner > .again{
+  width:auto;
+  max-width:100%;
+}
 
 .eyebrow{
   margin:0 0 30px;
